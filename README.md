@@ -1,9 +1,13 @@
-# BMN Farms: Kudligi Organic Horticulture Plantation Project
+# BMN Farms: Kudligi plantation website
 
-Static website (no build step). Open `index.html`, or serve the folder with any static host (e.g. GitHub Pages).
+Static site, no build step. Everything the website needs is in `site/`.
 
-- `index.html`, `assets/site.css`, `assets/site.js`: the site
-- `proposal/`: the project proposal PDF (featured at the top of the site)
-- `photos/`, `videos/`: full-size originals
-- `assets/img`, `assets/thumb`, `assets/video`, `assets/poster`: web-sized copies used by the site
-- `tools/build_manifest.py`: regenerates `assets/data.js` after adding or removing media
+## Deploy on Netlify
+1. Netlify: Add new site, Import from Git, choose this repo.
+2. Build command: leave empty. Publish directory: `site` (already set in `netlify.toml`).
+3. Deploy.
+
+## Folders
+- `site/`: the website (`index.html`, `assets/`, `proposal/` PDF)
+- `photos/`, `videos/`: original uploads, not published
+- `tools/build_manifest.py`: run from the repo root after adding or removing media in `site/assets` to regenerate `site/assets/data.js`
