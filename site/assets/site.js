@@ -2,7 +2,7 @@
 'use strict';
 var $=function(s,r){return (r||document).querySelector(s)};
 var MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
-var CATS={landprep:'Land preparation',planting:'Planting',boundary:'Fencing & boundary',construction:'Construction',farm:'Farm',borewell:'Borewell',camera:'Farm camera'};
+var CATS={landprep:'Land preparation',planting:'Planting',boundary:'Fencing & boundary',construction:'Construction',farm:'Around the farm',board:'Project board',borewell:'Borewell',camera:'Farm camera'};
 function fmt(d){var p=d.split('-');return parseInt(p[2],10)+' '+MONTHS[+p[1]-1].slice(0,3)+' '+p[0]}
 function cat(c){return CATS[c]||c}
 var PH=window.PHOTOS||[], VD=window.VIDEOS||[];
@@ -33,17 +33,26 @@ addEventListener('scroll',navState,{passive:true});navState();
   go(0);
 })();
 
-/* species bars */
-(function(){
-  var S=[['Grafted tamarind','Tamarindus indica',17500,35],['Grafted lemon','Citrus limon',5000,10],['Grafted amla (Indian gooseberry)','Phyllanthus emblica',5000,10],['Jamun (Java plum)','Syzygium cumini',5000,10],['Custard apple','Annona squamosa',5000,10],['Wood apple','Limonia acidissima',5000,10],['Cashew','Anacardium occidentale',2500,5],['Karonda','Carissa carandas',2500,5],['Barbados cherry (acerola)','Malpighia emarginata',2500,5]];
-  var box=$('#speciesBars');
-  S.forEach(function(s){
+/* bars (species mix + project board counts) */
+function bars(box,rows,max){
+  rows.forEach(function(s){
     var d=document.createElement('div');d.className='bar';
-    d.innerHTML='<div class="nm"><b>'+s[0]+'</b><i>'+s[1]+'</i></div><div class="track"><div class="fill" data-w="'+(s[3]/35*100)+'"></div></div><div class="q">'+s[2].toLocaleString('en-IN')+'<small>'+s[3]+'%</small></div>';
+    d.innerHTML='<div class="nm"><b>'+s[0]+'</b><i>'+s[1]+'</i></div><div class="track"><div class="fill" data-w="'+(s[2]/max*100)+'"></div></div><div class="q">'+s[2].toLocaleString('en-IN')+'<small>'+s[3]+'</small></div>';
     box.appendChild(d);
   });
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){[].forEach.call(box.querySelectorAll('.fill'),function(f){f.style.width=f.dataset.w+'%'});io.disconnect()}})},{threshold:.2});
   io.observe(box);
+}
+(function(){
+  var S=[['Grafted tamarind','Tamarindus indica',17500,35],['Grafted lemon','Citrus limon',5000,10],['Grafted amla (Indian gooseberry)','Phyllanthus emblica',5000,10],['Jamun (Java plum)','Syzygium cumini',5000,10],['Custard apple','Annona squamosa',5000,10],['Wood apple','Limonia acidissima',5000,10],['Cashew','Anacardium occidentale',2500,5],['Karonda','Carissa carandas',2500,5],['Barbados cherry (acerola)','Malpighia emarginata',2500,5]];
+  bars($('#speciesBars'),S.map(function(s){return [s[0],s[1],s[2],s[3]+'%']}),17500);
+  /* counts printed on the project board photographed 28 Dec 2026 (total 2,880) */
+  var B=[['Tamarind','Tamarindus indica',1015],['Custard apple','Annona squamosa',441],['Lemon tree','Citrus limon',435],['Wood apple','Limonia acidissima',370],['Barbados cherry','Malpighia emarginata',220],['Amla','Phyllanthus emblica',197],['Jamun','Syzygium cumini',96],['Karonda','Carissa carandas',64],['Cashew','Anacardium occidentale',42]];
+  var T=B.reduce(function(a,b){return a+b[2]},0);
+  bars($('#boardBars'),B.map(function(s){return [s[0],s[1],s[2],(s[2]/T*100).toFixed(1)+'%']}),1015);
+  /* add links here when known; a button shows only when its link is set */
+  var PROFILE={youtube:'',facebook:'',ashram:''};
+  ['youtube','facebook','ashram'].forEach(function(k){var a=$('#link-'+k);if(a&&PROFILE[k]){a.href=PROFILE[k];a.hidden=false}});
 })();
 
 /* lightbox */
@@ -61,13 +70,13 @@ function lbStep(d){lbI=(lbI+d+lbList.length)%lbList.length;lbShow()}
 $('.lb-x').onclick=lbClose;$('.lb-prev').onclick=function(){lbStep(-1)};$('.lb-next').onclick=function(){lbStep(1)};
 lb.addEventListener('click',function(e){if(e.target===lb||e.target===lbBody)lbClose()});
 addEventListener('keydown',function(e){if(lb.hidden)return;if(e.key==='Escape')lbClose();if(e.key==='ArrowLeft')lbStep(-1);if(e.key==='ArrowRight')lbStep(1)});
-document.querySelectorAll('.zoom').forEach(function(b){b.onclick=function(){lbOpen([{src:b.dataset.src,cap:'Planting layout plan · 6-acre Nagabhooshan land'}],0)}});
+document.querySelectorAll('.zoom').forEach(function(b){b.onclick=function(){lbOpen([{src:b.dataset.src,cap:b.dataset.cap||'Planting layout plan · 6-acre Nagabhooshan land'}],0)}});
 
 /* gallery */
 (function(){
   var chips=$('#chips'),gal=$('#gallery'),cur='all';
-  var order=['all','landprep','planting','boundary','construction'];
-  var names={all:'All photos',landprep:'Land preparation',planting:'Planting',boundary:'Fencing & boundary',construction:'Construction'};
+  var order=['all','landprep','planting','boundary','construction','farm'];
+  var names={all:'All photos',landprep:'Land preparation',planting:'Planting',boundary:'Fencing & boundary',construction:'Construction',farm:'Around the farm'};
   order.forEach(function(k){var b=document.createElement('button');b.textContent=names[k];b.dataset.k=k;b.onclick=function(){cur=k;render()};chips.appendChild(b)});
   function render(){
     [].forEach.call(chips.children,function(b){b.classList.toggle('on',b.dataset.k===cur)});
