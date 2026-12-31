@@ -50,8 +50,8 @@ function bars(box,rows,max){
   var B=[['Tamarind','Tamarindus indica',1015],['Custard apple','Annona squamosa',441],['Lemon tree','Citrus limon',435],['Wood apple','Limonia acidissima',370],['Barbados cherry','Malpighia emarginata',220],['Amla','Phyllanthus emblica',197],['Jamun','Syzygium cumini',96],['Karonda','Carissa carandas',64],['Cashew','Anacardium occidentale',42]];
   var T=B.reduce(function(a,b){return a+b[2]},0);
   bars($('#boardBars'),B.map(function(s){return [s[0],s[1],s[2],(s[2]/T*100).toFixed(1)+'%']}),1015);
-  /* A link or card shows only when its address is filled in here. Add youtube / facebook / reddyFoundation / reddyVideo once confirmed. */
-  var PROFILE={youtube:'',facebook:'',reddyArticle:'https://www.thenewsminute.com/karnataka/narayana-reddy-b-luru-farmer-who-earned-global-praise-organic-farming-passes-away-94996',reddyFoundation:'',reddyVideo:''};
+  /* A link or card shows only when its address is filled in here. Add facebook once confirmed. */
+  var PROFILE={youtube:'https://www.youtube.com/@b.m.nagabhushana4644',facebook:'',reddyArticle:'https://www.thenewsminute.com/karnataka/narayana-reddy-b-luru-farmer-who-earned-global-praise-organic-farming-passes-away-94996',reddyFoundation:'https://www.youtube.com/@narayanareddyfoundation'};
   Object.keys(PROFILE).forEach(function(k){
     var a=$('#link-'+k);if(!a||!PROFILE[k])return;
     a.href=PROFILE[k];a.hidden=false;
