@@ -97,6 +97,7 @@ h2{font-family:var(--serif);font-weight:700;font-size:clamp(1.9rem,4.4vw,3.2rem)
 .pcard{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:8px}
 .pcard h3{color:var(--green)}
 .pcard p{color:var(--mute);font-size:.95rem}
+.plinks{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
 .pcard .btn{align-self:flex-start;margin-top:6px;padding:9px 18px;font-size:.9rem}
 
 /* layout */
